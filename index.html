@@ -24,41 +24,27 @@
       border: 1px solid rgba(148, 163, 184, 0.14);
       backdrop-filter: blur(10px);
     }
-    .check-btn {
-      transition: all 0.18s ease;
-    }
-    .check-btn:active {
-      transform: scale(0.92);
-    }
+    .check-btn { transition: all 0.18s ease; }
+    .check-btn:active { transform: scale(0.92); }
   </style>
 </head>
 <body>
 
-  <!-- TOP HEADER -->
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
     <div>
       <h1 class="text-base font-bold text-white tracking-tight">Meu Controle Financeiro</h1>
       <p class="text-[11px] text-slate-400">Dez/2026 a Out/2027 • Salvo no aparelho</p>
     </div>
-    <div class="flex items-center gap-2">
-      <button onclick="openInstallModal()" class="text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1.5 rounded-lg font-medium active:scale-95">
-        📲 Instalar App
-      </button>
-    </div>
+    <button onclick="openInstallModal()" class="text-xs bg-emerald-600/20 text-emerald-400 border border-emerald-500/30 px-2.5 py-1.5 rounded-lg font-medium active:scale-95">
+      📲 Instalar App
+    </button>
   </header>
 
-  <!-- MONTH SELECTOR PILLS -->
-  <div id="monthSelectorBar" class="sticky top-[57px] z-20 bg-slate-900/95 backdrop-blur border-b border-slate-800/80 px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar">
-    <!-- Populated by JS -->
-  </div>
+  <div id="monthSelectorBar" class="sticky top-[57px] z-20 bg-slate-900/95 backdrop-blur border-b border-slate-800/80 px-3 py-2.5 flex gap-2 overflow-x-auto no-scrollbar"></div>
 
-  <!-- MAIN CONTENT VIEWS -->
   <main class="max-w-xl mx-auto px-3.5 pt-3.5 space-y-4">
 
-    <!-- VIEW 1: MENSAL (4 TABELAS SEPARADAS) -->
     <section id="view-mensal" class="space-y-4">
-
-      <!-- RESUMO DO MÊS & RECEITA -->
       <div class="card-glass rounded-2xl p-4 shadow-lg">
         <div class="flex items-center justify-between mb-3">
           <div>
@@ -89,7 +75,6 @@
           </div>
         </div>
 
-        <!-- Barra de progresso de pagamento -->
         <div>
           <div class="flex justify-between text-[11px] text-slate-400 mb-1">
             <span>Progresso pago no mês</span>
@@ -101,13 +86,10 @@
         </div>
       </div>
 
-      <!-- TABELA 1: CARTÕES DE CRÉDITO -->
       <div class="card-glass rounded-2xl overflow-hidden shadow-lg">
         <div class="bg-indigo-950/70 border-b border-indigo-800/40 px-4 py-3 flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-indigo-200 flex items-center gap-1.5">
-              💳 Cartões de Crédito
-            </h3>
+            <h3 class="text-sm font-bold text-indigo-200">💳 Cartões de Crédito</h3>
             <p class="text-[11px] text-indigo-300/70">Cartão BB + Cama e Criado-mudo do Zé</p>
           </div>
           <div class="text-right">
@@ -118,13 +100,10 @@
         <div id="list-cartoes" class="divide-y divide-slate-800/80"></div>
       </div>
 
-      <!-- TABELA 2: OUTRAS DESPESAS (CASA & FIXAS) -->
       <div class="card-glass rounded-2xl overflow-hidden shadow-lg">
         <div class="bg-emerald-950/70 border-b border-emerald-800/40 px-4 py-3 flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-emerald-200 flex items-center gap-1.5">
-              🏠 Outras Despesas (Casa & Fixas)
-            </h3>
+            <h3 class="text-sm font-bold text-emerald-200">🏠 Outras Despesas (Casa & Fixas)</h3>
             <p class="text-[11px] text-emerald-300/70">Casa, VA, Psi (510), Dentista (120), Solar, CREA</p>
           </div>
           <div class="text-right">
@@ -135,13 +114,10 @@
         <div id="list-outras" class="divide-y divide-slate-800/80"></div>
       </div>
 
-      <!-- TABELA 3: ALMEIDA VAI REPASSAR (CARTÃO PORTO SEGURO) -->
       <div class="card-glass rounded-2xl overflow-hidden shadow-lg">
         <div class="bg-cyan-950/70 border-b border-cyan-800/40 px-4 py-3 flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-cyan-200 flex items-center gap-1.5">
-              🤝 Almeida vai repassar (Porto Seguro)
-            </h3>
+            <h3 class="text-sm font-bold text-cyan-200">🤝 Almeida vai repassar (Porto Seguro)</h3>
             <p class="text-[11px] text-cyan-300/70">Ventilador + compras Porto Seguro</p>
           </div>
           <div class="text-right">
@@ -158,13 +134,10 @@
         <div id="list-almeida" class="divide-y divide-slate-800/80"></div>
       </div>
 
-      <!-- TABELA 4: COMPRAS DA LETÍCIA -->
       <div class="card-glass rounded-2xl overflow-hidden shadow-lg">
         <div class="bg-purple-950/70 border-b border-purple-800/40 px-4 py-3 flex items-center justify-between">
           <div>
-            <h3 class="text-sm font-bold text-purple-200 flex items-center gap-1.5">
-              🛍️ Compras da Letícia
-            </h3>
+            <h3 class="text-sm font-bold text-purple-200">🛍️ Compras da Letícia</h3>
             <p class="text-[11px] text-purple-300/70">Tênis e compras Amazon</p>
           </div>
           <div class="text-right">
@@ -174,42 +147,30 @@
         </div>
         <div id="list-leticia" class="divide-y divide-slate-800/80"></div>
       </div>
-
     </section>
 
-    <!-- VIEW 2: GRÁFICOS E PROJEÇÃO -->
     <section id="view-graficos" class="hidden space-y-4">
       <div class="card-glass rounded-2xl p-4">
         <h2 class="text-base font-bold text-white mb-1">Receita vs. Total de Contas</h2>
         <p class="text-xs text-slate-400 mb-3">Evolução mensal de Dez/2026 a Out/2027</p>
-        <div class="h-60">
-          <canvas id="chartFluxo"></canvas>
-        </div>
+        <div class="h-60"><canvas id="chartFluxo"></canvas></div>
       </div>
-
       <div class="card-glass rounded-2xl p-4">
         <h2 class="text-base font-bold text-white mb-1">Queda das Faturas de Cartão</h2>
         <p class="text-xs text-slate-400 mb-3">Inclui Cartão BB, Cama e Criado-mudo</p>
-        <div class="h-56">
-          <canvas id="chartCartoes"></canvas>
-        </div>
+        <div class="h-56"><canvas id="chartCartoes"></canvas></div>
       </div>
-
       <div class="card-glass rounded-2xl p-4">
         <h2 class="text-base font-bold text-white mb-1">Divisão por Tabela (<span id="chartDoughnutMonth">Dez/2026</span>)</h2>
         <p class="text-xs text-slate-400 mb-3">Proporção de gastos no mês selecionado</p>
-        <div class="h-56">
-          <canvas id="chartCategorias"></canvas>
-        </div>
+        <div class="h-56"><canvas id="chartCategorias"></canvas></div>
       </div>
     </section>
 
-    <!-- VIEW 3: NOVA DESPESA / PARCELA -->
     <section id="view-novo" class="hidden space-y-4">
       <div class="card-glass rounded-2xl p-4">
         <h2 class="text-base font-bold text-white mb-1">Adicionar Nova Compra ou Conta</h2>
         <p class="text-xs text-slate-400 mb-4">As parcelas futuras e os gráficos serão atualizados automaticamente.</p>
-
         <form id="formNovoItem" onsubmit="handleAddItem(event)" class="space-y-3.5">
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Tabela de Destino</label>
@@ -220,12 +181,10 @@
               <option value="leticia">🛍️ Compras da Letícia</option>
             </select>
           </div>
-
           <div>
             <label class="block text-xs font-semibold text-slate-300 mb-1">Nome da Compra / Conta</label>
             <input id="novoNome" type="text" required placeholder="Ex: Farmácia, Tênis, Mercado..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
           </div>
-
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Tipo de Cobrança</label>
@@ -240,80 +199,63 @@
               <input id="novoValor" type="number" step="0.01" min="0.01" required placeholder="0,00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
             </div>
           </div>
-
           <div class="grid grid-cols-2 gap-3" id="boxInicioMes">
             <div>
               <label class="block text-xs font-semibold text-slate-300 mb-1">Mês da 1ª Cobrança</label>
-              <select id="novoMesInicio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white">
-                <!-- Populated by JS -->
-              </select>
+              <select id="novoMesInicio" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white"></select>
             </div>
             <div id="boxTotalParcelas">
               <label class="block text-xs font-semibold text-slate-300 mb-1">Total de Parcelas</label>
               <input id="novoTotalParc" type="number" min="2" max="72" value="2" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white" />
             </div>
           </div>
-
           <button type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl text-sm shadow-lg active:scale-98 transition">
             + Salvar na Planilha
           </button>
         </form>
       </div>
-
       <div class="card-glass rounded-2xl p-4 flex items-center justify-between">
         <div>
           <h3 class="text-xs font-bold text-slate-200">Restaurar Dados Originais</h3>
           <p class="text-[11px] text-slate-400">Volta todas as contas para o padrão inicial</p>
         </div>
-        <button onclick="resetAllData()" class="text-xs bg-rose-500/20 text-rose-300 border border-rose-500/30 px-3 py-2 rounded-xl font-semibold">
-          Resetar
-        </button>
+        <button onclick="resetAllData()" class="text-xs bg-rose-500/20 text-rose-300 border border-rose-500/30 px-3 py-2 rounded-xl font-semibold">Resetar</button>
       </div>
     </section>
 
-    <!-- VIEW 4: SALDO DEVEDOR & ANTECIPAÇÃO -->
     <section id="view-parcelas" class="hidden space-y-4">
-      <div class="card-glass rounded-2xl p-4">
-        <div class="flex items-center justify-between mb-2">
-          <div>
-            <h2 class="text-base font-bold text-white">Saldo Devedor das Parcelas</h2>
-            <p class="text-xs text-slate-400">Diminui automaticamente conforme você marca Pago</p>
-          </div>
-          <div class="text-right">
-            <span class="text-[10px] uppercase text-slate-400 block">Total Restante</span>
-            <span id="totalSaldoDevedorGeral" class="text-base font-bold text-amber-400">R$ 0,00</span>
-          </div>
+      <div class="card-glass rounded-2xl p-4 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-white">Saldo Devedor das Parcelas</h2>
+          <p class="text-xs text-slate-400">Diminui automaticamente conforme marca Pago</p>
+        </div>
+        <div class="text-right">
+          <span class="text-[10px] uppercase text-slate-400 block">Total Restante</span>
+          <span id="totalSaldoDevedorGeral" class="text-base font-bold text-amber-400">R$ 0,00</span>
         </div>
       </div>
-
       <div id="listaSaldoDevedor" class="space-y-2.5"></div>
     </section>
 
   </main>
 
-  <!-- BOTTOM NAVIGATION BAR -->
   <nav class="fixed bottom-0 inset-x-0 z-30 bg-slate-900/95 backdrop-blur border-t border-slate-800 px-2 py-1.5">
     <div class="max-w-xl mx-auto grid grid-cols-4 gap-1">
       <button onclick="switchTab('mensal')" id="nav-mensal" class="flex flex-col items-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10">
-        <span class="text-lg leading-none">📋</span>
-        <span class="text-[10px] font-bold mt-1">Mensal</span>
+        <span class="text-lg leading-none">📋</span><span class="text-[10px] font-bold mt-1">Mensal</span>
       </button>
       <button onclick="switchTab('graficos')" id="nav-graficos" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-        <span class="text-lg leading-none">📊</span>
-        <span class="text-[10px] font-semibold mt-1">Gráficos</span>
+        <span class="text-lg leading-none">📊</span><span class="text-[10px] font-semibold mt-1">Gráficos</span>
       </button>
       <button onclick="switchTab('novo')" id="nav-novo" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-        <span class="text-lg leading-none">➕</span>
-        <span class="text-[10px] font-semibold mt-1">Adicionar</span>
+        <span class="text-lg leading-none">➕</span><span class="text-[10px] font-semibold mt-1">Adicionar</span>
       </button>
       <button onclick="switchTab('parcelas')" id="nav-parcelas" class="flex flex-col items-center py-1.5 rounded-xl text-slate-400">
-        <span class="text-lg leading-none">💳</span>
-        <span class="text-[10px] font-semibold mt-1">Parcelas</span>
+        <span class="text-lg leading-none">💳</span><span class="text-[10px] font-semibold mt-1">Parcelas</span>
       </button>
     </div>
   </nav>
 
-  <!-- MODAL: EDITAR RECEITA DO MÊS -->
   <div id="incomeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -337,19 +279,15 @@
     </div>
   </div>
 
-  <!-- MODAL: INSTALAR NO CELULAR -->
   <div id="installModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 space-y-3">
       <div class="flex items-center justify-between">
         <h3 class="text-base font-bold text-white">📲 Instalar no Celular</h3>
         <button onclick="closeInstallModal()" class="text-slate-400 text-lg font-bold px-2">✕</button>
       </div>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Este aplicativo funciona offline e salva seus dados direto no navegador do seu celular:
-      </p>
       <div class="bg-slate-950/80 rounded-xl p-3 border border-slate-800 space-y-2 text-xs text-slate-300">
         <p><strong class="text-emerald-400">Android (Chrome):</strong> Toque nos <strong>3 pontinhos (⋮)</strong> no canto superior direito e escolha <strong>"Adicionar à tela inicial"</strong> ou <strong>"Instalar aplicativo"</strong>.</p>
-        <p><strong class="text-cyan-400">iPhone (Safari):</strong> Toque no ícone de <strong>Compartilhar (□↑)</strong> na barra inferior e toque em <strong>"Adicionar à Tela de Início"</strong>.</p>
+        <p><strong class="text-cyan-400">iPhone (Safari):</strong> Toque em <strong>Compartilhar (□↑)</strong> na barra inferior e escolha <strong>"Adicionar à Tela de Início"</strong>.</p>
       </div>
       <button onclick="closeInstallModal()" class="w-full bg-emerald-500 text-slate-950 py-2.5 rounded-xl text-sm font-bold">Entendi</button>
     </div>
@@ -375,4 +313,353 @@
       1: { salario: 4800.00, extra: 0.00 },
       2: { salario: 4800.00, extra: 0.00 },
       3: { salario: 4800.00, extra: 0.00 },
-      4: { salario: 4800.00,
+      4: { salario: 4800.00, extra: 0.00 },
+      5: { salario: 4800.00, extra: 0.00 },
+      6: { salario: 4800.00, extra: 0.00 },
+      7: { salario: 4800.00, extra: 0.00 },
+      8: { salario: 4800.00, extra: 0.00 },
+      9: { salario: 4800.00, extra: 0.00 },
+      10: { salario: 4800.00, extra: 0.00 }
+    };
+
+    const DEFAULT_ITEMS = [
+      { id: "c1", table: "cartoes", name: "Album zé", type: "parcelado", startMonth: -1, totalParc: 12, value: 110.00 },
+      { id: "c2", table: "cartoes", name: "Gran cursos", type: "parcelado", startMonth: -4, totalParc: 12, value: 89.88 },
+      { id: "c3", table: "cartoes", name: "Mentoria", type: "parcelado", startMonth: -5, totalParc: 10, value: 123.79 },
+      { id: "c4", table: "cartoes", name: "Amazon - mesinha", type: "parcelado", startMonth: -2, totalParc: 6, value: 30.00 },
+      { id: "c5", table: "cartoes", name: "Roupa Zé Shein", type: "parcelado", startMonth: -3, totalParc: 6, value: 156.60 },
+      { id: "c6", table: "cartoes", name: "Boticario", type: "parcelado", startMonth: -3, totalParc: 6, value: 91.16 },
+      { id: "c7", table: "cartoes", name: "Mesa das meninas", type: "parcelado", startMonth: -7, totalParc: 10, value: 75.40 },
+      { id: "c8", table: "cartoes", name: "Optica Vitória (óculos zé)", type: "parcelado", startMonth: -6, totalParc: 8, value: 77.25 },
+      { id: "c9", table: "cartoes", name: "Dentista zé (3/3)", type: "parcelado", startMonth: -2, totalParc: 3, value: 83.33 },
+      { id: "c10", table: "cartoes", name: "Drograsil (3/3)", type: "parcelado", startMonth: -2, totalParc: 3, value: 73.95 },
+      { id: "c11", table: "cartoes", name: "DROGASIL", type: "parcelado", startMonth: 0, totalParc: 3, value: 75.52 },
+      { id: "c12", table: "cartoes", name: "OCULOS", type: "parcelado", startMonth: 0, totalParc: 6, value: 182.35 },
+      { id: "c13", table: "cartoes", name: "Sapatos - Pé Legal", type: "parcelado", startMonth: 0, totalParc: 6, value: 103.34 },
+      { id: "c14", table: "cartoes", name: "Formula Certo", type: "parcelado", startMonth: 0, totalParc: 4, value: 69.95 },
+      { id: "c15", table: "cartoes", name: "Dona Be", type: "parcelado", startMonth: 0, totalParc: 4, value: 68.75 },
+      { id: "c16", table: "cartoes", name: "Jaleco Zé", type: "parcelado", startMonth: 0, totalParc: 2, value: 75.00 },
+      { id: "c17", table: "cartoes", name: "Cama do Zé", type: "parcelado", startMonth: -4, totalParc: 10, value: 119.00 },
+      { id: "c18", table: "cartoes", name: "Criado-mudo do Zé", type: "parcelado", startMonth: -2, totalParc: 4, value: 71.00 },
+      { id: "c19", table: "cartoes", name: "BB - Gastos À Vista Dezembro", type: "unica", startMonth: 0, totalParc: 1, value: 608.85 },
+      { id: "c20", table: "cartoes", name: "BB - Anuidade", type: "unica", startMonth: 0, totalParc: 1, value: 83.00 },
+      { id: "o1", table: "outras", name: "Vale Alimentação (Almeida)", type: "fixo", startMonth: 0, totalParc: 0, value: 1000.00 },
+      { id: "o2", table: "outras", name: "Psicóloga", type: "fixo", startMonth: 0, totalParc: 0, value: 510.00 },
+      { id: "o3", table: "outras", name: "Dentista do Zé (fixo)", type: "fixo", startMonth: 0, totalParc: 0, value: 120.00 },
+      { id: "o4", table: "outras", name: "Plano de Saúde", type: "fixo", startMonth: 0, totalParc: 0, value: 216.37 },
+      { id: "o5", table: "outras", name: "Sanesul (Água)", type: "fixo", startMonth: 0, totalParc: 0, value: 137.13 },
+      { id: "o6", table: "outras", name: "Vivo (Celular)", type: "fixo", startMonth: 0, totalParc: 0, value: 89.90 },
+      { id: "o7", table: "outras", name: "Internet Coxim", type: "fixo", startMonth: 0, totalParc: 0, value: 99.90 },
+      { id: "o8", table: "outras", name: "Energia Solar (dia 10)", type: "parcelado", startMonth: -2, totalParc: 60, value: 625.00 },
+      { id: "o9", table: "outras", name: "CREA", type: "parcelado", startMonth: -10, totalParc: 35, value: 72.20 },
+      { id: "o10", table: "outras", name: "Cabeleireira", type: "unica", startMonth: 0, totalParc: 1, value: 150.00 },
+      { id: "o11", table: "outras", name: "Mary", type: "unica", startMonth: 0, totalParc: 1, value: 110.00 },
+      { id: "o12", table: "outras", name: "Mímica", type: "unica", startMonth: 0, totalParc: 1, value: 100.00 },
+      { id: "a1", table: "almeida", name: "Ventilador (Porto Seguro)", type: "parcelado", startMonth: -2, totalParc: 6, value: 129.00 },
+      { id: "a2", table: "almeida", name: "Tribos (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 263.00 },
+      { id: "a3", table: "almeida", name: "Mercado União 1 (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 135.00 },
+      { id: "a4", table: "almeida", name: "Shopping Pão (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 25.92 },
+      { id: "a5", table: "almeida", name: "Conveniência Elton (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 233.00 },
+      { id: "a6", table: "almeida", name: "Mercado União 2 (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 230.94 },
+      { id: "a7", table: "almeida", name: "Mercado Uniap (Porto)", type: "unica", startMonth: 2, totalParc: 1, value: 362.23 },
+      { id: "l1", table: "leticia", name: "Letícia - Tênis", type: "parcelado", startMonth: -8, totalParc: 10, value: 59.00 },
+      { id: "l2", table: "leticia", name: "Letícia - Amazon (12x)", type: "parcelado", startMonth: -3, totalParc: 12, value: 51.00 },
+      { id: "l3", table: "leticia", name: "Letícia - Amazon (5x)", type: "parcelado", startMonth: -3, totalParc: 5, value: 62.00 }
+    ];
+
+    const STORAGE_KEY = "financas_app_v3_4tabelas";
+    let state = loadState();
+    let selectedMonth = 0;
+    let charts = {};
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return {
+        incomes: JSON.parse(JSON.stringify(DEFAULT_INCOMES)),
+        items: JSON.parse(JSON.stringify(DEFAULT_ITEMS)),
+        paid: {}
+      };
+    }
+
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function formatBRL(val) { return val.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+
+    function getItemMonthInfo(item, monthIdx) {
+      if (item.type === "fixo") return monthIdx < item.startMonth ? null : { active: true, label: "Fixo mensal" };
+      if (item.type === "unica") return monthIdx === item.startMonth ? { active: true, label: "Parcela única" } : null;
+      const parcelNum = monthIdx - item.startMonth + 1;
+      if (parcelNum >= 1 && parcelNum <= item.totalParc) return { active: true, label: `Parcela ${parcelNum}/${item.totalParc}` };
+      return null;
+    }
+
+    function getRemainingDebt(item) {
+      if (item.type !== "parcelado") return 0;
+      let unpaidCount = 0;
+      for (let p = 1; p <= item.totalParc; p++) {
+        const mIdx = item.startMonth + p - 1;
+        if (mIdx >= 0 && !state.paid[`${item.id}_${mIdx}`]) unpaidCount++;
+      }
+      return unpaidCount * item.value;
+    }
+
+    function togglePaid(itemId, monthIdx) {
+      const key = `${itemId}_${monthIdx}`;
+      if (state.paid[key]) delete state.paid[key];
+      else state.paid[key] = true;
+      saveState();
+      renderAll();
+    }
+
+    function deleteCustomItem(itemId) {
+      if (!confirm("Remover esta despesa?")) return;
+      state.items = state.items.filter(i => i.id !== itemId);
+      saveState();
+      renderAll();
+    }
+
+    function anticipateAllItem(itemId) {
+      const item = state.items.find(i => i.id === itemId);
+      if (!item || !confirm(`Quitar todas as parcelas de "${item.name}"?`)) return;
+      for (let p = 1; p <= item.totalParc; p++) {
+        const mIdx = item.startMonth + p - 1;
+        if (mIdx >= 0) state.paid[`${item.id}_${mIdx}`] = true;
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderMonthPills() {
+      document.getElementById("monthSelectorBar").innerHTML = MONTHS.map(m => `
+        <button onclick="selectMonth(${m.id})" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${m.id === selectedMonth ? "bg-emerald-500 text-slate-950 shadow-md" : "bg-slate-800/90 text-slate-300"}">${m.short}</button>
+      `).join("");
+    }
+
+    function selectMonth(mId) { selectedMonth = mId; renderAll(); }
+
+    function renderMonthlyView() {
+      document.getElementById("currentMonthTitle").textContent = MONTHS[selectedMonth].full;
+      const inc = state.incomes[selectedMonth] || { salario: 0, extra: 0 };
+      const totalReceita = (Number(inc.salario) || 0) + (Number(inc.extra) || 0);
+      const tables = ["cartoes", "outras", "almeida", "leticia"];
+      const tableTotals = { cartoes: 0, outras: 0, almeida: 0, leticia: 0 };
+      const tableUnpaid = { cartoes: 0, outras: 0, almeida: 0, leticia: 0 };
+
+      tables.forEach(tKey => {
+        const container = document.getElementById(`list-${tKey}`);
+        const activeRows = [];
+        state.items.filter(it => it.table === tKey).forEach(it => {
+          const info = getItemMonthInfo(it, selectedMonth);
+          if (info && info.active) {
+            const isPaid = !!state.paid[`${it.id}_${selectedMonth}`];
+            tableTotals[tKey] += it.value;
+            if (!isPaid) tableUnpaid[tKey] += it.value;
+            activeRows.push({ item: it, info, isPaid });
+          }
+        });
+
+        container.innerHTML = activeRows.length === 0
+          ? `<div class="px-4 py-4 text-xs text-slate-500 text-center">Nenhuma cobrança neste mês.</div>`
+          : activeRows.map(({ item, info, isPaid }) => `
+            <div class="px-4 py-3 flex items-center justify-between gap-3 ${isPaid ? "bg-emerald-950/20" : ""}">
+              <div class="flex items-center gap-3 min-w-0">
+                <button onclick="togglePaid('${item.id}', ${selectedMonth})" class="check-btn w-6 h-6 rounded-lg flex items-center justify-center border shrink-0 ${isPaid ? "bg-emerald-500 border-emerald-400 text-slate-950 font-bold" : "bg-slate-900 border-slate-600 text-transparent"}">✓</button>
+                <div class="min-w-0">
+                  <p class="text-xs font-bold truncate ${isPaid ? "line-through text-slate-400" : "text-slate-100"}">${item.name}</p>
+                  <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-medium">${info.label}</span>
+                    ${item.type === "parcelado" ? `<span class="text-[10px] text-slate-400">Resta: <strong class="text-slate-200">${formatBRL(getRemainingDebt(item))}</strong></span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <div class="text-right">
+                  <p class="text-xs font-bold ${isPaid ? "text-emerald-400" : "text-white"}">${formatBRL(item.value)}</p>
+                  <p class="text-[10px] font-semibold ${isPaid ? "text-emerald-400" : "text-amber-400"}">${isPaid ? "Pago" : "Pendente"}</p>
+                </div>
+                ${item.id.startsWith("custom_") ? `<button onclick="deleteCustomItem('${item.id}')" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>` : ""}
+              </div>
+            </div>
+          `).join("");
+      });
+
+      document.getElementById("subCartoes").textContent = formatBRL(tableTotals.cartoes);
+      document.getElementById("faltaCartoes").textContent = `Falta: ${formatBRL(tableUnpaid.cartoes)}`;
+      document.getElementById("subOutras").textContent = formatBRL(tableTotals.outras);
+      document.getElementById("faltaOutras").textContent = `Falta: ${formatBRL(tableUnpaid.outras)}`;
+      document.getElementById("subAlmeida").textContent = formatBRL(tableTotals.almeida);
+      document.getElementById("faltaAlmeida").textContent = `Falta: ${formatBRL(tableUnpaid.almeida)}`;
+      document.getElementById("subLeticia").textContent = formatBRL(tableTotals.leticia);
+      document.getElementById("faltaLeticia").textContent = `Falta: ${formatBRL(tableUnpaid.leticia)}`;
+
+      document.getElementById("almeidaBannerAction").classList.toggle("hidden", tableTotals.almeida <= 0);
+
+      const totalContas = tableTotals.cartoes + tableTotals.outras + tableTotals.almeida + tableTotals.leticia;
+      const totalFalta = tableUnpaid.cartoes + tableUnpaid.outras + tableUnpaid.almeida + tableUnpaid.leticia;
+      const totalPago = totalContas - totalFalta;
+      const saldoFinal = totalReceita - totalContas;
+
+      document.getElementById("kpiReceita").textContent = formatBRL(totalReceita);
+      document.getElementById("kpiTotalContas").textContent = formatBRL(totalContas);
+      document.getElementById("kpiFaltaPagar").textContent = formatBRL(totalFalta);
+
+      const kpiSaldo = document.getElementById("kpiSaldo");
+      const kpiSaldoBox = document.getElementById("kpiSaldoBox");
+      kpiSaldo.textContent = formatBRL(saldoFinal);
+      kpiSaldo.className = saldoFinal >= 0 ? "text-base font-bold text-emerald-400 mt-0.5" : "text-base font-bold text-rose-400 mt-0.5";
+      kpiSaldoBox.className = saldoFinal >= 0 ? "bg-emerald-950/30 rounded-xl p-2.5 border border-emerald-700/40" : "bg-rose-950/40 rounded-xl p-2.5 border border-rose-700/50";
+
+      const pct = totalContas > 0 ? Math.round((totalPago / totalContas) * 100) : 100;
+      document.getElementById("kpiProgressoTexto").textContent = `${pct}% (${formatBRL(totalPago)})`;
+      document.getElementById("kpiProgressoBarra").style.width = `${pct}%`;
+    }
+
+    function applyAlmeidaRepasse() {
+      let totalAlm = 0;
+      state.items.filter(it => it.table === "almeida").forEach(it => {
+        const info = getItemMonthInfo(it, selectedMonth);
+        if (info && info.active) totalAlm += it.value;
+      });
+      if (!state.incomes[selectedMonth]) state.incomes[selectedMonth] = { salario: 4800, extra: 0 };
+      state.incomes[selectedMonth].extra = Number(totalAlm.toFixed(2));
+      saveState();
+      renderAll();
+    }
+
+    function renderParcelasView() {
+      let grandTotal = 0;
+      const tableNames = { cartoes: "💳 Cartões", outras: "🏠 Outras", almeida: "🤝 Almeida", leticia: "🛍️ Letícia" };
+      document.getElementById("listaSaldoDevedor").innerHTML = state.items.filter(it => it.type === "parcelado").map(it => {
+        const rem = getRemainingDebt(it);
+        grandTotal += rem;
+        return `
+          <div class="card-glass rounded-2xl p-3.5 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">${tableNames[it.table]}</span>
+                <span class="text-[10px] text-slate-400">${it.totalParc}x de ${formatBRL(it.value)}</span>
+              </div>
+              <p class="text-xs font-bold text-white mt-1 truncate">${it.name}</p>
+              <p class="text-[11px] text-slate-400 mt-0.5">Saldo devedor: <strong class="${rem === 0 ? "text-emerald-400" : "text-amber-400"}">${formatBRL(rem)}</strong></p>
+            </div>
+            <div class="shrink-0">
+              ${rem > 0 ? `<button onclick="anticipateAllItem('${it.id}')" class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 px-2.5 py-1.5 rounded-xl font-bold">Quitar Tudo</button>` : `<span class="text-xs font-bold text-emerald-400 px-2">✓ Quitado</span>`}
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("totalSaldoDevedorGeral").textContent = formatBRL(grandTotal);
+    }
+
+    function renderCharts() {
+      if (typeof Chart === "undefined") return;
+      const labels = MONTHS.map(m => m.short);
+      const receitasData = [], contasData = [], cartoesData = [];
+
+      MONTHS.forEach(m => {
+        const inc = state.incomes[m.id] || { salario: 0, extra: 0 };
+        receitasData.push((Number(inc.salario) || 0) + (Number(inc.extra) || 0));
+        let tot = 0, cart = 0;
+        state.items.forEach(it => {
+          const info = getItemMonthInfo(it, m.id);
+          if (info && info.active) { tot += it.value; if (it.table === "cartoes") cart += it.value; }
+        });
+        contasData.push(Number(tot.toFixed(2)));
+        cartoesData.push(Number(cart.toFixed(2)));
+      });
+
+      if (charts.fluxo) charts.fluxo.destroy();
+      if (charts.cartoes) charts.cartoes.destroy();
+      if (charts.categorias) charts.categorias.destroy();
+
+      charts.fluxo = new Chart(document.getElementById("chartFluxo").getContext("2d"), {
+        type: "bar",
+        data: { labels, datasets: [{ label: "Receita", data: receitasData, backgroundColor: "#10b981", borderRadius: 6 }, { label: "Total Contas", data: contasData, backgroundColor: "#f43f5e", borderRadius: 6 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } }, scales: { x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(148,163,184,0.1)" } } } }
+      });
+
+      charts.cartoes = new Chart(document.getElementById("chartCartoes").getContext("2d"), {
+        type: "line",
+        data: { labels, datasets: [{ label: "Fatura Cartões (R$)", data: cartoesData, borderColor: "#818cf8", backgroundColor: "rgba(129, 140, 248, 0.2)", fill: true, tension: 0.35, pointRadius: 4 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: "#cbd5e1", font: { size: 11 } } } }, scales: { x: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { display: false } }, y: { ticks: { color: "#94a3b8", font: { size: 10 } }, grid: { color: "rgba(148,163,184,0.1)" } } } }
+      });
+
+      document.getElementById("chartDoughnutMonth").textContent = MONTHS[selectedMonth].short;
+      const catSums = { cartoes: 0, outras: 0, almeida: 0, leticia: 0 };
+      state.items.forEach(it => { const info = getItemMonthInfo(it, selectedMonth); if (info && info.active) catSums[it.table] += it.value; });
+
+      charts.categorias = new Chart(document.getElementById("chartCategorias").getContext("2d"), {
+        type: "doughnut",
+        data: { labels: ["Cartões", "Outras Despesas", "Almeida (Porto)", "Letícia"], datasets: [{ data: [catSums.cartoes, catSums.outras, catSums.almeida, catSums.leticia], backgroundColor: ["#6366f1", "#10b981", "#06b6d4", "#a855f7"], borderWidth: 0 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: "bottom", labels: { color: "#cbd5e1", font: { size: 11 } } } } }
+      });
+    }
+
+    function switchTab(tab) {
+      ["mensal", "graficos", "novo", "parcelas"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        document.getElementById(`nav-${t}`).className = t === tab ? "flex flex-col items-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10" : "flex flex-col items-center py-1.5 rounded-xl text-slate-400";
+      });
+      if (tab === "graficos") renderCharts();
+      if (tab === "parcelas") renderParcelasView();
+    }
+
+    function toggleParcelaFields() {
+      const tipo = document.getElementById("novoTipo").value;
+      document.getElementById("boxTotalParcelas").style.display = tipo === "parcelado" ? "block" : "none";
+      document.getElementById("boxInicioMes").style.display = tipo === "fixo" ? "none" : "grid";
+    }
+
+    function handleAddItem(e) {
+      e.preventDefault();
+      const table = document.getElementById("novoTabela").value;
+      const name = document.getElementById("novoNome").value.trim();
+      const type = document.getElementById("novoTipo").value;
+      const value = parseFloat(document.getElementById("novoValor").value);
+      const startMonth = parseInt(document.getElementById("novoMesInicio").value, 10);
+      const totalParc = type === "parcelado" ? parseInt(document.getElementById("novoTotalParc").value, 10) : (type === "unica" ? 1 : 0);
+      if (!name || isNaN(value) || value <= 0) return;
+      state.items.push({ id: "custom_" + Date.now(), table, name, type, startMonth: type === "fixo" ? 0 : startMonth, totalParc, value });
+      saveState();
+      document.getElementById("formNovoItem").reset();
+      toggleParcelaFields();
+      switchTab("mensal");
+      renderAll();
+    }
+
+    function openIncomeModal() {
+      const inc = state.incomes[selectedMonth] || { salario: 0, extra: 0 };
+      document.getElementById("modalMonthName").textContent = MONTHS[selectedMonth].full;
+      document.getElementById("inputSalario").value = inc.salario;
+      document.getElementById("inputExtra").value = inc.extra;
+      document.getElementById("incomeModal").classList.remove("hidden");
+    }
+    function closeIncomeModal() { document.getElementById("incomeModal").classList.add("hidden"); }
+    function saveIncomeModal() {
+      state.incomes[selectedMonth] = { salario: parseFloat(document.getElementById("inputSalario").value) || 0, extra: parseFloat(document.getElementById("inputExtra").value) || 0 };
+      saveState();
+      closeIncomeModal();
+      renderAll();
+    }
+    function openInstallModal() { document.getElementById("installModal").classList.remove("hidden"); }
+    function closeInstallModal() { document.getElementById("installModal").classList.add("hidden"); }
+    function resetAllData() {
+      if (!confirm("Restaurar dados originais?")) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = loadState();
+      renderAll();
+    }
+    function renderAll() {
+      renderMonthPills();
+      renderMonthlyView();
+      if (!document.getElementById("view-graficos").classList.contains("hidden")) renderCharts();
+      if (!document.getElementById("view-parcelas").classList.contains("hidden")) renderParcelasView();
+    }
+
+    document.getElementById("novoMesInicio").innerHTML = MONTHS.map(m => `<option value="${m.id}">${m.full}</option>`).join("");
+    renderAll();
+  </script>
+</body>
+</html>
